@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Resources — Aristotle's Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:    #2C4A35;
+    --sage:      #7A9E7E;
+    --parchment: #F5F0E8;
+    --warm-off:  #FDFAF4;
+    --ink:       #1E1E1E;
+    --muted:     #6B6B6B;
+    --gold:      #B8965A;
+    --border:    #DDD6C8;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    background: var(--warm-off);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--forest);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 0%, rgba(184,150,90,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .leaf-accent {
+    font-size: 26px;
+    letter-spacing: 12px;
+    opacity: 0.5;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+
+  header h1 em { font-style: italic; color: var(--gold); }
+
+  header p {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .divider-gold {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin: 16px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    background: var(--parchment);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: var(--forest);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .intro p span { font-style: italic; }
+
+  /* ── MAIN ── */
+  .resources-wrap {
+    max-width: 720px;
+    margin: 48px auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── RESOURCE CARDS ── */
+  .resource-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 16px rgba(44,74,53,0.06);
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+
+  .resource-card:hover {
+    box-shadow: 0 4px 24px rgba(44,74,53,0.12);
+  }
+
+  .resource-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .resource-body { flex: 1; }
+
+  .resource-tag {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+
+  .resource-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 22px);
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .resource-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .resource-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .meta-item {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .meta-item::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--forest);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    padding: 11px 22px;
+    transition: background 0.2s;
+  }
+
+  .btn-download:hover { background: #3a6147; }
+
+  .btn-download svg {
+    width: 14px; height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ── COMING SOON CARD ── */
+  .resource-card.coming-soon {
+    opacity: 0.65;
+    border-style: dashed;
+  }
+
+  .resource-card.coming-soon .btn-download {
+    background: var(--sage);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--forest);
+    border-radius: 4px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(184,150,90,0.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-band h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .cta-band p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    padding: 13px 32px;
+    transition: background 0.2s;
+  }
+
+  .btn-cta:hover { background: #a07840; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--border);
+  }
+
+  footer a { color: var(--sage); text-decoration: none; }
+
+  @media (max-width: 520px) {
+    .resource-card { flex-direction: column; gap: 12px; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="leaf-accent">🌿 🌿 🌿</span>
+  <h1>Aristotle's Garden<br><em>Parent Resources</em></h1>
+  <p>San Antonio, TX &nbsp;·&nbsp; Fall 2026</p>
+  <div class="divider-gold"></div>
+</header>
+
+<div class="intro">
+  <p>Everything you need to <span>understand our approach</span> and decide if Aristotle's Garden is the right fit for your child.</p>
+</div>
+
+<div class="resources-wrap">
+
+  <div class="section-label">Free Downloads</div>
+
+  <!-- Trilos Method -->
+  <div class="resource-card">
+    <div class="resource-icon">🦉</div>
+    <div class="resource-body">
+      <div class="resource-tag">Philosophy &amp; Method</div>
+      <div class="resource-title">The Trilos Method Overview</div>
+      <div class="resource-desc">
+        Understand the instructional framework behind everything we do — how Question, Explore, and Master works, why it's designed specifically for neurodivergent learners, and what differentiation looks like across all three tiers.
+      </div>
+      <div class="resource-meta">
+        <span class="meta-item">PDF document</span>
+        <span class="meta-item">Free download</span>
+        <span class="meta-item">© Wendy Swanson 2026</span>
+      </div>
+      <a class="btn-download" href="https://drive.google.com/file/d/1vfHaaRlY9TpWA2lQ2NtDTV5ybyC4bb6R/view?usp=sharing" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </a>
+    </div>
+  </div>
+
+  <!-- Unit 1 Sample -->
+  <div class="resource-card">
+    <div class="resource-icon">🧭</div>
+    <div class="resource-body">
+      <div class="resource-tag">Curriculum Sample</div>
+      <div class="resource-title">Unit 1 — Who Are We? (Sample)</div>
+      <div class="resource-desc">
+        A full look at our first unit of the year. See exactly how the Trilos Method plays out week by week — Big Question, Socratic questions, skills-to-project connections, differentiation tiers, and Laurel Presentation requirements.
+      </div>
+      <div class="resource-meta">
+        <span class="meta-item">PDF document</span>
+        <span class="meta-item">Weeks 1–4</span>
+        <span class="meta-item">Ages 8–11 · Grades 3–6</span>
+      </div>
+      <a class="btn-download" href="https://drive.google.com/file/d/1uBWmAtPzlIGWRqsSxizlSl7X0FG-iELk/view?usp=sharing" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </a>
+    </div>
+  </div>
+
+  <!-- Coming Soon -->
+  <div class="resource-card coming-soon">
+    <div class="resource-icon">🏵</div>
+    <div class="resource-body">
+      <div class="resource-tag">Coming Soon</div>
+      <div class="resource-title">Full Enrolled Family Resource Library</div>
+      <div class="resource-desc">
+        Complete scope &amp; sequence, all 9 unit guides, scholar handbook, and family communication resources — available to enrolled families at the start of Fall 2026.
+      </div>
+      <div class="resource-meta">
+        <span class="meta-item">Enrolled families only</span>
+        <span class="meta-item">Available Fall 2026</span>
+      </div>
+      <a class="btn-download" href="#" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Coming Soon
+      </a>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <h2>Ready to reserve your child's place?</h2>
+    <p>Spaces are limited to 12 scholars. Full-time and hybrid enrollment available.<br>TEFA vouchers accepted — including the $30K IEP tier.</p>
+    <a class="btn-cta" href="https://aristotlesgarden.com/pre-register">Pre-Register Now</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>Aristotle's Garden Microschool &nbsp;·&nbsp; San Antonio, TX &nbsp;·&nbsp;
+    <a href="mailto:aristotlesgardenma@gmail.com">aristotlesgardenma@gmail.com</a> &nbsp;·&nbsp;
+    <a href="tel:7262486576">(726) 248-6576</a>
+  </p>
+  <p style="margin-top:6px;">© 2026 Aristotle's Garden. Trilos Method © Wendy Swanson 2026.</p>
+</footer>
+
+</body>
+</html>
